@@ -1,0 +1,11 @@
+# Deploy with: npx wrangler deploy   (from this folder, logged in to the Cloudflare account that owns citysuburbanheating.com)
+# Or paste worker.js into a new Worker in the Cloudflare dashboard and add the route(s) below there.
+name = "city-suburban-brand-pages"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+routes = [
+  { pattern = "citysuburbanheating.com/brands*", zone_name = "citysuburbanheating.com" },
+  # Optional: adds the brands sitemap line to robots.txt. Leave it out if robots.txt is edited in WordPress instead.
+  { pattern = "citysuburbanheating.com/robots.txt", zone_name = "citysuburbanheating.com" },
+]

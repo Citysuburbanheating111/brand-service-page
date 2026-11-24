@@ -1,0 +1,35 @@
+{
+  "name": "city-suburban-brand-pages",
+  "version": "1.0.0",
+  "private": true,
+  "description": "City & Suburban brand pages at citysuburbanheating.com/brands: Next.js app reading the Service Pages Sanity project (boolyxr0), with the Studio at /brands/studio.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "check:leads": "node scripts/check-lead-delivery.mjs",
+    "sanity:list": "node --env-file=.env.local scripts/sanity-list.mjs",
+    "sanity:audit": "node --env-file=.env.local scripts/sanity-audit.mjs",
+    "sanity:seo": "node --env-file=.env.local scripts/sanity-seo-audit.mjs",
+    "test:lead": "node --experimental-strip-types scripts/test-lead.mjs",
+    "test:schema": "node scripts/test-structured-data.mjs"
+  },
+  "dependencies": {
+    "@sanity/image-url": "^2.1.1",
+    "@sanity/vision": "^6.20.0",
+    "next": "16.3.3",
+    "next-sanity": "^13.3.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "sanity": "^6.20.0",
+    "server-only": "^0.0.1",
+    "styled-components": "^6.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}

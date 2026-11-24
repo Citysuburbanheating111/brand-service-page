@@ -1,0 +1,46 @@
+/* Brands hub (/brands/) and brand pages (/brands/<brand>/): City & Suburban collection cards, in the style of the
+   live /services/ cluster cards (white card, photo on top, red arrow). */
+.cc-hero,.cc-directory{--ink:#0C1E35;--text:#3F4B55;--muted:#6A7782;--line:#DCE2E7;--navy:#09263A;--red:#DD382B;--red-dk:#AF281D;--blue:#186AA4;--fog:#F2F4F6;--display:var(--font-ubuntu),"Ubuntu",system-ui,sans-serif;--body:var(--font-noto-sans),"Noto Sans",system-ui,sans-serif;font-family:var(--body);color:var(--text)}
+.cc-hero *,.cc-directory *{box-sizing:border-box}
+.cc-wrap{width:min(1200px,calc(100% - 32px));margin-inline:auto}
+.cc-hero{background:var(--navy);color:#fff;padding:28px 0 72px}
+.cc-crumbs ol{list-style:none;margin:0 0 40px;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;line-height:20px;color:#FFFFFFB3}
+.cc-crumbs li+li::before{content:"›";margin-right:6px}
+.cc-crumbs a{color:#fff;text-decoration:none}
+.cc-crumbs a:hover{text-decoration:underline}
+.cc-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:end}
+.cc-kicker{margin:0 0 12px;font:700 13px/16px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.cc-hero .cc-kicker{color:#F08A80}
+.cc-hero h1{margin:0;font:700 clamp(34px,5vw,56px)/1.08 var(--display);color:#fff}
+.cc-lede{margin:18px 0 0;max-width:640px;font-size:18px;line-height:28px;color:#FFFFFFD9}
+.cc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font:700 15px/20px var(--display);letter-spacing:.03em;text-transform:uppercase;text-decoration:none}
+.cc-btn--red{background:var(--red);color:#fff}
+.cc-btn--red:hover{background:var(--red-dk)}
+.cc-btn--line{border:1px solid #fff;color:#fff}
+.cc-btn--line:hover{background:#fff;color:var(--navy)}
+.cc-panel{display:grid;gap:6px;padding:28px;border-radius:14px;background:#FFFFFF12;border:1px solid #FFFFFF26}
+.cc-panel strong{font:700 64px/1 var(--display);color:#fff}
+.cc-panel span{font-size:16px;line-height:24px;color:#FFFFFFD9}
+.cc-directory{padding:72px 0 96px;background:var(--fog)}
+.cc-directory h2{margin:0 0 32px;font:700 clamp(28px,3.6vw,40px)/1.15 var(--display);color:var(--ink)}
+.cc-404{margin:0 0 16px;font:700 40px/1.15 var(--display);color:var(--ink)}
+.cc-directory a:not([class]){color:var(--red-dk)}
+.cc-empty{font-size:17px;line-height:26px}
+.cc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cc-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:box-shadow .25s ease,transform .25s ease}
+.cc-card:hover{box-shadow:0 14px 30px #09263A1F;transform:translateY(-2px)}
+.cc-card-media{display:grid;place-items:center;aspect-ratio:16/10;background:#fff;border-bottom:1px solid var(--line);padding:18px}
+.cc-card-media img{width:100%;height:100%;object-fit:contain}
+.cc-card-name{font:700 28px/1.1 var(--display);color:var(--navy)}
+.cc-card-body{display:flex;flex-direction:column;gap:8px;padding:22px 22px 24px;flex:1}
+.cc-card-eyebrow{font:700 12px/16px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.cc-card-body strong{font:700 22px/28px var(--display);color:var(--ink)}
+.cc-card-text{font-size:15px;line-height:23px;color:var(--text);flex:1}
+.cc-card-cta{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font:700 14px/20px var(--display);letter-spacing:.03em;text-transform:uppercase;color:var(--navy)}
+.cc-card-arrow{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:999px;color:var(--navy);transition:background .25s ease,color .25s ease,border-color .25s ease}
+.cc-card:hover .cc-card-arrow{background:var(--red);border-color:var(--red);color:#fff}
+.cc-back{margin:36px 0 0;font:600 15px/20px var(--display)}
+.cc-back a{color:var(--navy)}
+@media (max-width:1023px){.cc-hero-grid{grid-template-columns:1fr;gap:28px}.cc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-panel strong{font-size:48px}}
+@media (max-width:640px){.cc-hero{padding:20px 0 48px}.cc-crumbs ol{margin-bottom:24px}.cc-lede{font-size:16px;line-height:25px}.cc-grid{grid-template-columns:1fr;gap:16px}.cc-directory{padding:48px 0 64px}.cc-btn{width:100%}}
