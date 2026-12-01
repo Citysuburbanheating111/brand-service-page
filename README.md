@@ -47,3 +47,4 @@ node scripts/test-structured-data.mjs
 node --experimental-strip-types scripts/test-lead.mjs
 npm run sanity:list          # every brand page and its address (token from .env.local, never printed)
 ```
+
