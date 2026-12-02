@@ -12,7 +12,7 @@ globalThis.fetch = async (input, init = {}) => {
   if (url === HOOK) return new Response('{}', {status: zapier})
   if (url.startsWith('https://api.resend.com')) return new Response('{}', {status: 200})
   if (url.endsWith('/robots.txt')) return new Response('User-agent: *\nDisallow:\n', {status: 200})
-  return new Response('origin', {status: 200, headers: {'set-cookie': 'a=b', location: 'https://brand-service-page.vercel.app/brands/carrier/'}})
+  return new Response('origin', {status: 200, headers: {'set-cookie': 'a=b', location: 'https://city-suburban-brand-pages.vercel.app/brands/carrier/'}})
 }
 console.error = () => {}
 let passed = 0
@@ -44,7 +44,7 @@ await test('Worker: /brandsxyz goes to WordPress unchanged', async () => { await
 await test('Worker: a page goes to Vercel with x-hc-proxy, no cookies, live Location', async () => {
   const res = await at('/brands/carrier/', {headers: {cookie: 'wp=1'}})
   const h = sent[0].init.headers
-  assert.equal(sent[0].url, 'https://brand-service-page.vercel.app/brands/carrier/')
+  assert.equal(sent[0].url, 'https://city-suburban-brand-pages.vercel.app/brands/carrier/')
   assert.equal(h.get('x-hc-proxy'), 'brands'); assert.equal(h.get('x-forwarded-host'), 'citysuburbanheating.com'); assert.equal(h.get('cookie'), null)
   assert.equal(res.headers.get('set-cookie'), null); assert.equal(res.headers.get('location'), 'https://citysuburbanheating.com/brands/carrier/')
 })

@@ -4,6 +4,7 @@
 import {imageUrl} from '@/sanity/image'
 import {CATEGORIES, brandPath, BRANDS_PATH} from '@/lib/brands.mjs'
 import {SITE} from '@/lib/site.mjs'
+import {brandLogo, logoWidth} from '@/lib/brand-logos.mjs'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Brand = {slug: string; name: string; liveCount: number; pages: any[]}
@@ -51,10 +52,14 @@ function Hero({crumbs, kicker, title, text, count, countLabel}: {crumbs: [string
   )
 }
 
-function Card({href, img, alt, eyebrow, title, text, cta}: {href: string; img?: string | null; alt: string; eyebrow: string; title: string; text: string; cta: string}) {
+function Card({href, img, alt, eyebrow, title, text, cta, logo}: {href: string; img?: string | null; alt: string; eyebrow: string; title: string; text: string; cta: string; logo?: {src: string; dark: boolean; ratio: number} | null}) {
+  // A brand logo sits small and centred on a white tile (dark for logos published only in white), like the brand
+  // cluster cards; a photo fills the tile.
+  const media = logo ? `cc-card-media cc-card-media--logo${logo.dark ? ' is-dark' : ''}` : 'cc-card-media'
+  if (logo) img = logo.src
   return (
     <a className="cc-card" href={href}>
-      <span className="cc-card-media">{img ? <img src={img} alt={alt} loading="lazy" decoding="async" /> : <span className="cc-card-name">{title}</span>}</span>
+      <span className={media}>{img ? <img src={img} alt={alt} loading="lazy" decoding="async" style={logo ? {width: logoWidth(logo.ratio, {area: 5200, maxW: 200, maxH: 76})} : undefined} /> : <span className="cc-card-name">{title}</span>}</span>
       <span className="cc-card-body">
         <span className="cc-card-eyebrow">{eyebrow}</span>
         <strong>{title}</strong>
@@ -89,7 +94,8 @@ export function BrandsHub({brands}: {brands: Brand[]}) {
                 <Card
                   key={b.slug}
                   href={brandPath(b.slug)}
-                  img={imageUrl(b.pages.find((p) => p.logo)?.logo, 500) || imageUrl(b.pages[0]?.image, 700)}
+                  logo={brandLogo(b.slug) || brandLogo(b.name)}
+                  img={imageUrl(b.pages[0]?.image, 700)}
                   alt={`${b.name} logo`}
                   eyebrow={`${b.liveCount} ${b.liveCount === 1 ? 'page' : 'pages'}`}
                   title={b.name}

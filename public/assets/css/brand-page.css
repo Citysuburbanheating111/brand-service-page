@@ -573,3 +573,13 @@ form[aria-busy=true] button[type=submit]{opacity:.6;cursor:progress}
 .bp-stars--accent{color:var(--accent)}
 @media (max-width:1023px){.bp-trustband ul{justify-content:flex-start}.bp-trustband li{font-size:15px;width:calc(50% - 14px)}.bp-partners li{width:calc(50% - 7px)}}
 .bp-compare-head .bp-drawing{color:#fff;opacity:.85;max-width:200px;margin:12px auto 0}
+/* Brand logos from the brand cluster pages: one small, even size everywhere; white-only logos on a navy tile. */
+.bp-partners li.is-dark{background:var(--navy,#09263A)}
+.bp-partners li img{max-width:100%;max-height:none;height:auto}
+.bp-logo-tile{display:grid;place-items:center;width:160px;height:64px;padding:10px 16px;border-radius:10px;background:#fff}
+.bp-logo-tile.is-dark{background:var(--navy,#09263A)}
+.bp-logo-card .bp-logo-tile img{max-height:none;max-width:100%;height:auto;object-fit:contain}
+/* The Google box's tag wraps instead of running past the edge on narrow laptops (about 1024-1100px). */
+.bp-fact{min-width:0}
+.bp-fact-tag{max-width:100%;flex-wrap:wrap;min-width:0}
+.bp-partners li{padding:10px 12px}

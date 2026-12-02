@@ -5,9 +5,10 @@
 // A section with nothing in Sanity is left out; nothing on the page is made up here.
 import type {ReactNode} from 'react'
 import {imageUrl, type SanityImage} from '@/sanity/image'
+import {brandLogo, logoWidth} from '@/lib/brand-logos.mjs'
 import {BookingToggle, Carousel, LibraryTabs, ServiceTabs} from './client'
 import {SITE} from '@/lib/site.mjs'
-import {BRANDS_PATH} from '@/lib/brands.mjs'
+import {BRANDS_PATH, splitPath} from '@/lib/brands.mjs'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Doc = Record<string, any>
@@ -81,6 +82,17 @@ function Img({image, width = 1200, alt = '', className, eager = false}: {image: 
   const src = imageUrl(image, width)
   if (!src) return null
   return <img className={className} src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" {...(eager ? {fetchPriority: 'high' as const} : {})} />
+}
+
+// Logo size inside the 150-160 x 64 px tiles: same visual area for every brand.
+const tileLogo = (ratio: number) => ({width: logoWidth(ratio, {area: 2300, maxW: 126, maxH: 40})})
+
+// A brand's logo: the sharp one from the brand cluster pages when there is one, else the image saved in Sanity.
+function logoFor(name: unknown, image: SanityImage) {
+  const l = brandLogo(String(name || ''))
+  if (l) return l
+  const src = imageUrl(image, 400)
+  return src ? {src, dark: false, ratio: 3} : null
 }
 
 function Section({id, tone = 'white', title, children, head}: {id: string; tone?: 'white' | 'alt' | 'navy'; title?: string; children: ReactNode; head?: ReactNode}) {
@@ -814,7 +826,7 @@ function Closing({doc}: {doc: Doc}) {
   const c = doc.closingCta
   if (!c?.h2) return null
   const bg = imageUrl(c.image, 2000)
-  const partners = (c.partnerBrands || []).filter((b: Doc) => imageUrl(b.logo))
+  const partners = (c.partnerBrands || []).map((b: Doc) => ({name: b.name, logo: logoFor(b.name, b.logo)})).filter((b: Doc) => b.logo)
   return (
     <section id="closing" className="bp-closing" aria-labelledby="closing-title">
       {bg && <img className="bp-closing-bg" src={bg} alt="" loading="lazy" />}
@@ -837,7 +849,7 @@ function Closing({doc}: {doc: Doc}) {
         )}
         {partners.length > 0 && (
           <ul className="bp-partners" aria-label="Brands we service">
-            {partners.map((b: Doc, i: number) => <li key={i}><Img image={b.logo} width={300} alt={`${b.name} logo`} /></li>)}
+            {partners.map((b: Doc, i: number) => <li key={i} className={b.logo.dark ? 'is-dark' : undefined}><img src={b.logo.src} alt={`${b.name} logo`} loading="lazy" decoding="async" style={tileLogo(b.logo.ratio)} /></li>)}
           </ul>
         )}
       </div>
@@ -867,7 +879,11 @@ function SiblingLinks({doc, link}: {doc: Doc; link: (u?: string) => string | nul
         <div className="bp-row bp-row--4 bp-logos">
           {brands.map((b: Doc, i: number) => (
             <a key={i} className="bp-card bp-logo-card" href={b.href}>
-              <Img image={b.logo} width={400} alt={`${str(b.label).split(' ')[0]} logo`} />
+              {(() => {
+                const name = splitPath(String(b.url || '').replace(/^\/(services|brands)\//, '/'))[0] || str(b.label).split(' ')[0]
+                const l = logoFor(name, b.logo)
+                return l && <span className={`bp-logo-tile${l.dark ? ' is-dark' : ''}`}><img src={l.src} alt={`${str(b.label).split(' ')[0]} logo`} loading="lazy" decoding="async" style={tileLogo(l.ratio)} /></span>
+              })()}
               <span>{b.label}<Icon name="arrow" size={14} /></span>
             </a>
           ))}

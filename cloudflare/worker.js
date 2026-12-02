@@ -10,7 +10,7 @@
 // The other Workers on this zone (/services, /service-areas*, /service-area/*, /_next/*, /cs-assets/*) are not
 // touched: this app keeps every file, including its /_next assets, under /brands.
 
-const ORIGIN = 'https://brand-service-page.vercel.app'
+const ORIGIN = 'https://city-suburban-brand-pages.vercel.app'
 const LIVE = 'https://citysuburbanheating.com'
 const BRANDS_SITEMAP = `${LIVE}/brands/sitemap.xml`
 // The quote form's endpoint, which emails each lead and passes it to Zapier (Jobber).

@@ -21,7 +21,7 @@ anything like `/brandsxyz` straight through to WordPress.
      Leave it out if the sitemap line is added to robots.txt in WordPress instead.
 4. **Google Search Console:** submit `https://citysuburbanheating.com/brands/sitemap.xml`.
 
-Nothing changes in Sanity. The webhook stays on `https://<app>.vercel.app/api/revalidate`, and the Studio stays at
+Nothing changes in Sanity. The webhook stays on `https://<app>.vercel.app/brands/api/revalidate/`, and the Studio stays at
 `https://<app>.vercel.app/brands/studio/`. The Worker sends `/brands/studio` there and returns 404 for
 `/brands/api/*` on the live domain, except `/brands/api/lead/`: the quote form posts there, and the app emails each
 lead and passes it to Zapier (then Jobber).
