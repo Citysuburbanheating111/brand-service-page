@@ -44,3 +44,7 @@
 .cc-back a{color:var(--navy)}
 @media (max-width:1023px){.cc-hero-grid{grid-template-columns:1fr;gap:28px}.cc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-panel strong{font-size:48px}}
 @media (max-width:640px){.cc-hero{padding:20px 0 48px}.cc-crumbs ol{margin-bottom:24px}.cc-lede{font-size:16px;line-height:25px}.cc-grid{grid-template-columns:1fr;gap:16px}.cc-directory{padding:48px 0 64px}.cc-btn{width:100%}}
+/* Brand logos (from the brand cluster pages): small, centred and the same size on every card. */
+.cc-card-media--logo{padding:0}
+.cc-card-media--logo img{height:auto;max-width:70%;object-fit:contain}
+.cc-card-media--logo.is-dark{background:var(--navy)}

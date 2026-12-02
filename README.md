@@ -20,7 +20,7 @@ assets, is under `/brands`, so it never collides with the other apps on the doma
 ## Publishing flow
 
 1. Write or edit a page in the Studio. The **QC** tab lists anything that locks Publish. **Presentation** shows the draft as a real page.
-2. **Publish.** The Sanity webhook calls `/api/revalidate` (`vercel.json` rewrites it to `/brands/api/revalidate/`); the page, the listings and the sitemap refresh within a minute.
+2. **Publish.** The Sanity webhook calls `https://<app>.vercel.app/brands/api/revalidate/` (the full address: the short `/api/revalidate` is redirected to a trailing slash first and fails); the page, the listings and the sitemap refresh at once.
 3. Live through the Cloudflare Worker in `cloudflare/` (route `citysuburbanheating.com/brands*`).
 
 Until `NEXT_SITE_URL` is the live domain, every page is `noindex`. After that, only requests that come through the
