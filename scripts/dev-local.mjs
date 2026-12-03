@@ -14,7 +14,8 @@ const read = (f, name) => {
   const v = line ? line.slice(name.length + 1).trim().replace(/^["']|["']$/g, '') : ''
   return /^(PASTE|paste|your_)/.test(v) ? '' : v
 }
-const env = {...process.env, LOCAL_SHOW_DRAFTS: '1'}
+// LOCAL_SHOW_DRAFTS=0 shows published pages only, exactly as visitors see them.
+const env = {...process.env, LOCAL_SHOW_DRAFTS: process.env.LOCAL_SHOW_DRAFTS ?? '1'}
 for (const f of ['.env.local', 'C:/work/cs-sp-brand-live/.env.local']) {
   const t = read(f, 'SANITY_API_READ_TOKEN') || read(f, 'SANITY_API_WRITE_TOKEN')
   if (t) { env.SANITY_API_READ_TOKEN = t; break }
