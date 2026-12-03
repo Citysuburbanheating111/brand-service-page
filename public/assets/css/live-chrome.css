@@ -310,3 +310,24 @@
 @media (max-width:992px){.ch .ch-top{display:none}}
 @media (max-width:768px){.ch .ch-logo img{max-width:130px}}
 @media (max-width:576px){.ch .ch-wrap{padding:18px 15px 12px}.ch .ch-stick{display:grid}}
+/* BRANDS in the top nav (option 1): room for one more item at 1101px and up. Nav gaps 30 -> 24, logo 190 -> 168,
+   call and button a little tighter; the chevron sits 18px out instead of 20. */
+@media (min-width:1101px){
+.ch .ch-nav ul{column-gap:24px}
+.ch .ch-has-sub>a:after{right:-18px}
+.ch .ch-logo img{max-width:168px}
+.ch .ch-btns{gap:10px}
+.ch .ch-call{padding-right:8px}
+.ch .ch-btn{font-size:15px;padding:9px 10px 9px 13px}
+.ch .ch-nav li.ch-brands>a[aria-current],.ch .ch-nav li.ch-brands:hover>a{color:var(--ch-red)}
+.ch .ch-brands-sub{gap:40px}
+.ch .ch-brands-sub>div:first-child{min-width:200px}
+.ch .ch-logos{display:grid;grid-template-columns:repeat(3,96px);gap:8px;padding:0 .5rem 10px}
+.ch .ch-logo-tile{display:grid;place-items:center;height:48px;border:1px solid #DCE2E7;border-radius:8px;background:#fff;font-size:12px;font-weight:600;color:var(--ch-navy);text-decoration:none;transition:border-color .2s ease,transform .2s ease}
+.ch .ch-logo-tile:hover{border-color:var(--ch-navy);transform:translateY(-2px)}
+.ch .ch-logo-tile.is-dark{background:var(--ch-navy);border-color:var(--ch-navy)}
+.ch .ch-logo-tile img{height:auto;max-width:80px}
+}
+@media (max-width:1100px){.ch .ch-logos{display:flex;flex-wrap:wrap;gap:8px;padding:4px .5rem 8px}.ch .ch-logo-tile{display:grid;place-items:center;width:88px;height:42px;border:1px solid #DCE2E7;border-radius:8px}.ch .ch-logo-tile.is-dark{background:var(--ch-navy)}.ch .ch-logo-tile img{height:auto;max-width:70px}}
+/* 1101-1199px: the narrowest desktop row; gaps 24 -> 17 so the chevron never touches the phone number. */
+@media (min-width:1101px) and (max-width:1199px){.ch .ch-nav ul{column-gap:17px}.ch .ch-has-sub>a:after{right:-15px;width:14px}.ch .ch-menu li a{font-size:13.5px}}

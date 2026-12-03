@@ -20,5 +20,5 @@ for (const f of ['.env.local', 'C:/work/cs-sp-brand-live/.env.local']) {
   if (t) { env.SANITY_API_READ_TOKEN = t; break }
 }
 if (!env.SANITY_API_READ_TOKEN) console.warn('No Sanity token found: drafts will not load.')
-const child = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'dev', '-p', '3010'], {stdio: 'inherit', env})
+const child = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'dev', '-p', process.env.PORT || '3010'], {stdio: 'inherit', env})
 child.on('exit', (code) => process.exit(code ?? 0))
