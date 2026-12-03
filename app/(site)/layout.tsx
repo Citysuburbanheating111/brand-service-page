@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: {default: 'HVAC brands we service in Chicago | City & Suburban', template: '%s | City & Suburban'},
   robots: isLive ? {index: true, follow: true} : {index: false, follow: false},
   icons: {icon: `${BASE}cs/favicon.png`},
+  openGraph: {type: 'website', siteName: 'City & Suburban Heating & Cooling', locale: 'en_US'},
 }
 
 // The live header and footer styles, then the brand page and collection page styles.
