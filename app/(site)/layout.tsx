@@ -7,6 +7,8 @@ import {GoogleTagManager, GoogleTagManagerNoScript} from '@/components/google-ta
 import {siteUrl, isLive} from '@/sanity/env'
 import {liveFooter, liveHeader} from '@/lib/chrome.mjs'
 import {MAIN_AREAS} from '@/lib/site.mjs'
+import {fillHeaderBrands} from '@/lib/header-brands.mjs'
+import {getBrands} from '@/lib/data'
 
 // City & Suburban's two typefaces, served by Next.js under /brands/_next/ (never the domain's own /_next/).
 const ubuntu = Ubuntu({subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-ubuntu', display: 'swap'})
@@ -36,6 +38,8 @@ export default async function SiteLayout({children}: {children: React.ReactNode}
   // Google Tag Manager and GA4 fire only on the production deployment: not locally, not on preview deployments,
   // not for editors previewing drafts. The Studio has its own layout, so it never gets them.
   const gtm = process.env.VERCEL_ENV === 'production' && !preview
+  // The BRANDS menu lists only brands with a published page (drafts too, in the preview).
+  const headerHtml = fillHeaderBrands(header, await getBrands())
   return (
     <html lang="en" className={`${ubuntu.variable} ${noto.variable}`}>
       <head>
@@ -48,7 +52,7 @@ export default async function SiteLayout({children}: {children: React.ReactNode}
             Preview: you are seeing drafts. <a href={`${BASE}api/draft-mode/disable/`}>Leave preview</a>
           </div>
         )}
-        <div style={{display: 'contents'}} dangerouslySetInnerHTML={{__html: header}} />
+        <div style={{display: 'contents'}} dangerouslySetInnerHTML={{__html: headerHtml}} />
         <main id="main">{children}</main>
         <div style={{display: 'contents'}} dangerouslySetInnerHTML={{__html: liveFooter}} />
         <Script src={`${BASE}assets/js/site.js?v=${V}`} strategy="afterInteractive" />
