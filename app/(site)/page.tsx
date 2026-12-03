@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: {absolute: 'HVAC brands we service in Chicago | City & Suburban'},
   description: HUB_DESCRIPTION,
   alternates: {canonical: '/brands/'},
+  openGraph: {type: 'website', siteName: 'City & Suburban Heating & Cooling', title: 'HVAC brands we service in Chicago | City & Suburban', description: HUB_DESCRIPTION, url: '/brands/'},
 }
 
 // /brands/: every brand with a published page.

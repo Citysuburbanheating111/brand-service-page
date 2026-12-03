@@ -33,7 +33,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
     title: {absolute: title},
     description: doc.metaDescription,
     alternates: {canonical: path},
-    openGraph: {title, description: doc.metaDescription, url: path, images: ogImage ? [ogImage] : undefined},
+    openGraph: {type: 'website', siteName: 'City & Suburban Heating & Cooling', title, description: doc.metaDescription, url: path, images: ogImage ? [ogImage] : undefined},
   }
 }
 
